@@ -1,17 +1,38 @@
-<p align="center">
-  <img src="SigmaZero.png" alt="sigmazero">
-</p>
+# Quasar
 
-# Sigma Zero
+Inference verification subnet. Miners submit Docker images with optimized inference servers. Validators benchmark throughput while verifying correctness via logit comparison.
 
-Incentives for the production of zero volatility agents: "central banker agents", or "stable coin agents", that seek to produce allocations across assets which produce no return, negative or positive. 
+Containers run in an **isolated network** with no internet access - miners cannot call external APIs or download models at runtime. Everything must be baked into the Docker image.
 
-# How to use
+## Install
 
-This subnet only includes a 300-ish line validator.py. Miners should read it to understand where to start and or clone this repo and ask cursor @knowledge. Validators need only run the following after setting up their `.env`.
+Requires [uv](https://docs.astral.sh/uv/):
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+## Validators
 
 ```bash
-docker compose up --force-recreate --remove-orphans
-``` 
+cp env.example .env   # edit with your wallet/hotkey/network
+uv pip install -e .
+quasar validate
+```
 
+Or via Docker:
+```bash
+docker compose up -d
+```
 
+## Miners
+
+```bash
+uv pip install -e .
+quasar mine
+```
+
+## List Submissions
+
+```bash
+quasar list
+```

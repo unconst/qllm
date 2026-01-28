@@ -1,11 +1,18 @@
 [project]
-name = "sigmazero"
+name = "quasar"
 version = "0.1.0"
-description = "Zero volatility portfolio allocation subnet"
+description = "Inference verification subnet"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "affinetes",
     "aiohttp",
     "bittensor>=8.0.0",
+    "click",
+    "docker",
+    "numpy",
+    "transformers",
+    "torch",
 ]
+
+[project.scripts]
+quasar = "quasar:cli"
